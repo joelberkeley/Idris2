@@ -27,6 +27,12 @@ int idris2_createDir(char *dir) {
 #endif
 }
 
+int idris2_isDir(char *path) {
+   struct stat s;
+   if (stat(path, &s) != 0) return 0;
+   return S_ISDIR(s.st_mode);
+}
+
 typedef struct {
   DIR *dirptr;
 } DirInfo;

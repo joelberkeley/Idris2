@@ -267,6 +267,9 @@ addFields setSrc xs desc = do
   ms <- get ParsedMods
   mmod <- get MainMod
   pure $
+    -- we need to account for new patterns here, such as "*", or "Foo.*", or whatever patterns we're supporting
+    -- note any "*" patterns will produce lists of modules, so the types here need adjusting
+    --   then test and document it
     { modules := !(traverse toSource ms)
     , mainmod := !(traverseOpt toSource mmod)
     } added

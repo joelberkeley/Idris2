@@ -54,6 +54,13 @@ prim__removeDir : String -> PrimIO ()
          supportNode "dirEntry"
 prim__dirEntry : DirPtr -> PrimIO (Ptr String)
 
+%foreign supportC "idris2_isDir"
+         supportNode "isDir"
+prim__isDir : String -> Int
+
+isDir : String -> Bool
+isDir = prim__isDir . (== 1)
+
 ||| Data structure for managing the pointer to a directory.
 export
 data Directory : Type where

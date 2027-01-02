@@ -1,5 +1,12 @@
 const support_system_directory_fs = require("fs");
 
+function support_system_directory_isDir(path) {
+  return (
+    fs.existsSync(path) &&
+    support_system_directory_fs.lstatSync(path_string).isDirectory()
+  ) ? 1 : 0
+}
+
 function support_system_directory_changeDir(d){
   try{
     process.chdir(d)
@@ -56,7 +63,7 @@ function support_system_directory_dirEntry(d) {
       process.__lasterr = undefined
       return null
     } else {
-      return dir.name
+      return dir
     }
   }catch(e){
     process.__lasterr = e
