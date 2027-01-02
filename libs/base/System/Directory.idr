@@ -151,3 +151,19 @@ listDir name = do Right d <- openDir name
                   ns <- collectDir d
                   ignore <- closeDir d
                   pure $ ns
+
+||| List all files recursively at the given path.
+export
+listFilesRecursive : HasIO io => String -> io (Either FileError (List String))
+listFilesRecursive path = do
+  Right d <- openDir path | e => pure e
+  ns <- collectDir d
+  aux ns
+
+  where
+  aux : List String -> io (Either FileError (List String))
+  aux (p :: ps) = do
+    ps <- aux ps
+    if !(isDir p) then (ps ++) <$> listFilesRecursive p
+      else if !(isFile p) then pure (p :: ps)
+        else ps

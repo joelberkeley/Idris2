@@ -60,7 +60,7 @@ data DescField  : Type where
   PSourceLoc    : FC -> String -> DescField
   PBugTracker   : FC -> String -> DescField
   PDepends      : List Depends -> DescField
-  PModules      : List (FC, ModuleIdent) -> DescField
+  PModules      : Either Glob (List (FC, ModuleIdent)) -> DescField
   PMainMod      : FC -> ModuleIdent -> DescField
   PExec         : String -> DescField
   POpts         : FC -> String -> DescField
@@ -127,12 +127,18 @@ field fname
              pure (PDepends ds)
     <|> do ignore $ exactProperty "modules"
            mustWork $ do
-             equals
-             ms <- sep (do start <- location
-                           m <- moduleIdent
-                           end <- location
-                           pure (MkFC (PhysicalPkgSrc fname) start end, m))
-             pure (PModules ms)
+                equals
+                ms <- sep (do start <- location
+                              m <- moduleIdent
+                              end <- location
+                              pure (MkFC (PhysicalPkgSrc fname) start end, m))
+                pure (PModules ms)
+             <|> do
+                equals
+                start <- location
+                g <- glob
+                end <- location
+                pure (MkFC (PhysicalPkgSrc fname) start end, g))
     <|> do ignore $ exactProperty "main"
            mustWork $ do
              equals
@@ -276,6 +282,7 @@ addFields setSrc xs desc = do
   where
     toSource : (FC, ModuleIdent) -> Core (ModuleIdent, String)
     toSource (loc, ns) = pure (ns, !(nsToSource loc ns))
+
     go : {auto p : Ref ParsedMods (List (FC, ModuleIdent))} ->
          {auto m : Ref MainMod (Maybe (FC, ModuleIdent))} ->
          List DescField -> PkgDesc -> Core PkgDesc

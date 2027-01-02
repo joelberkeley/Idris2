@@ -31,6 +31,9 @@ data ModuleIdent : Type where
 
 %name Namespace mi
 
+public export
+data Glob = Star
+
 ||| Sometimes we need to convert a module identifier to the corresponding
 ||| namespace. It is still useful to have them as distinct types as it
 ||| clarifies the distinct roles of X.Y.Z as a module name vs. S.T.U as a

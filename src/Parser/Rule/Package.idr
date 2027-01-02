@@ -24,6 +24,13 @@ equals = terminal "Expected equals" $
                     _ => Nothing
 
 export
+glob : Rule ()
+glob = terminal "Expected glob" $
+                  \case
+                    Glob => Just ()
+                    _ => Nothing
+
+export
 lte : Rule ()
 lte = terminal "Expected <=" $
                \case

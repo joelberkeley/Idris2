@@ -1,0 +1,9 @@
+package test
+
+version = 0.1.0
+authors = "Stevenson"
+main = Main
+modules = *
+
+executable = "test"
+sourcedir = "src"

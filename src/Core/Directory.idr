@@ -209,12 +209,12 @@ nsToSource : {auto c : Ref Ctxt Defs} ->
 nsToSource loc ns
     = do d <- getDirs
          let fnameOrig = ModuleIdent.toPath ns
-             fnameBase = cleanPath $ maybe fnameOrig (\srcdir => srcdir </> fnameOrig) (source_dir d)
-             fs = map (fnameBase ++) listOfExtensionsStr
-         -- see System.Directory.listDir
+         let fnameBase = cleanPath $ maybe fnameOrig (\srcdir => srcdir </> fnameOrig) (source_dir d)
+         let fs = map ((fnameBase ++)) listOfExtensionsStr
          Just f <- firstAvailable fs
             | Nothing => throw (ModuleNotFound loc ns)
          pure f
+
 
 -- Given a filename in the working directory + source directory, return the correct
 -- namespace for it

@@ -19,6 +19,7 @@ data Token
   = Comment String
   | EndOfInput
   | Equals
+  | Glob
   | DotSepIdent (Maybe Namespace) String
   | Separator
   | Dot
@@ -37,6 +38,7 @@ Show Token where
   show (Comment str) = "Comment: " ++ str
   show EndOfInput = "EndOfInput"
   show Equals = "Equals"
+  show Glob = ?showglob
   show (DotSepIdent ns n) = "DotSepIdentifier: " ++ show ns ++ "." ++ show n
   show Separator = "Separator"
   show Dot = "Dot"
@@ -55,6 +57,7 @@ Pretty Void Token where
   pretty (Comment str) = "Comment:" <++> pretty str
   pretty EndOfInput = "EndOfInput"
   pretty Equals = "Equals"
+  pretty Glob = ?prettyglob
   pretty (DotSepIdent ns n) = "DotSepIdentifier:" <++> prettyMaybe ns <+> dot <+> pretty n
   pretty Separator = "Separator"
   pretty Dot = "Dot"
